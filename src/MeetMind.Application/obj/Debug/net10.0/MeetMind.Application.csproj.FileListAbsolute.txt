@@ -1,0 +1,15 @@
+/Users/gracemariya/MeetMind/src/MeetMind.Application/bin/Debug/net10.0/MeetMind.Application.deps.json
+/Users/gracemariya/MeetMind/src/MeetMind.Application/bin/Debug/net10.0/MeetMind.Application.dll
+/Users/gracemariya/MeetMind/src/MeetMind.Application/bin/Debug/net10.0/MeetMind.Application.pdb
+/Users/gracemariya/MeetMind/src/MeetMind.Application/bin/Debug/net10.0/MeetMind.Domain.dll
+/Users/gracemariya/MeetMind/src/MeetMind.Application/bin/Debug/net10.0/MeetMind.Domain.pdb
+/Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/MeetMind.Application.csproj.AssemblyReference.cache
+/Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/MeetMind.Application.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/MeetMind.Application.AssemblyInfoInputs.cache
+/Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/MeetMind.Application.AssemblyInfo.cs
+/Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/MeetMind.Application.csproj.CoreCompileInputs.cache
+/Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/MeetMind.AF12EBBB.Up2Date
+/Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/MeetMind.Application.dll
+/Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/refint/MeetMind.Application.dll
+/Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/MeetMind.Application.pdb
+/Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/ref/MeetMind.Application.dll

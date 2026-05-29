@@ -1,0 +1,11 @@
+/Users/gracemariya/MeetMind/src/MeetMind.Domain/bin/Debug/net10.0/MeetMind.Domain.deps.json
+/Users/gracemariya/MeetMind/src/MeetMind.Domain/bin/Debug/net10.0/MeetMind.Domain.dll
+/Users/gracemariya/MeetMind/src/MeetMind.Domain/bin/Debug/net10.0/MeetMind.Domain.pdb
+/Users/gracemariya/MeetMind/src/MeetMind.Domain/obj/Debug/net10.0/MeetMind.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gracemariya/MeetMind/src/MeetMind.Domain/obj/Debug/net10.0/MeetMind.Domain.AssemblyInfoInputs.cache
+/Users/gracemariya/MeetMind/src/MeetMind.Domain/obj/Debug/net10.0/MeetMind.Domain.AssemblyInfo.cs
+/Users/gracemariya/MeetMind/src/MeetMind.Domain/obj/Debug/net10.0/MeetMind.Domain.csproj.CoreCompileInputs.cache
+/Users/gracemariya/MeetMind/src/MeetMind.Domain/obj/Debug/net10.0/MeetMind.Domain.dll
+/Users/gracemariya/MeetMind/src/MeetMind.Domain/obj/Debug/net10.0/refint/MeetMind.Domain.dll
+/Users/gracemariya/MeetMind/src/MeetMind.Domain/obj/Debug/net10.0/MeetMind.Domain.pdb
+/Users/gracemariya/MeetMind/src/MeetMind.Domain/obj/Debug/net10.0/ref/MeetMind.Domain.dll

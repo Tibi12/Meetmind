@@ -1,0 +1,50 @@
+<div class="scene-3d">
+    <div class="shape cube">
+        <div class="cube-face front">
+            <span class="cube-text">AI</span>
+        </div>
+        <div class="cube-face back"></div>
+        <div class="cube-face right"></div>
+        <div class="cube-face left"></div>
+        <div class="cube-face top"></div>
+        <div class="cube-face bottom"></div>
+    </div>
+
+    <div class="shape sphere"></div>
+    <div class="shape ring"></div>
+</div>
+<div class="page-container">
+
+    <div
+        style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:24px;">
+        <div>
+            <div class="page-title">Meetings</div>
+            <div class="page-subtitle">Review saved meetings and open parsed transcript details.</div>
+        </div>
+
+        <a routerLink="/meetings/create" class="primary-btn">+ Create Meeting</a>
+    </div>
+
+    <div *ngIf="meetings.length === 0" class="glass-card" style="padding: 24px; text-align:center;">
+        <h3 style="margin-top:0;">No meetings yet</h3>
+        <p style="color:#cbd5e1;">Create your first meeting to see transcript parsing in action.</p>
+    </div>
+
+    <div *ngFor="let meeting of meetings" class="glass-card"
+        style="padding: 24px; margin-top: 18px; transition: transform 0.25s ease, box-shadow 0.25s ease;"
+        onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="display:flex; justify-content:space-between; gap:16px; align-items:flex-start; flex-wrap:wrap;">
+            <div style="flex:1;">
+                <h3 style="margin:0 0 10px 0; font-size:1.3rem;">
+                    <a [routerLink]="['/meetings', meeting.id]" class="secondary-link">{{ meeting.title }}</a>
+                </h3>
+                <p style="margin:0 0 12px 0; color:#cbd5e1;">
+                    <strong style="color:#fff;">Created:</strong> {{ meeting.createdAtUtc }}
+                </p>
+                <p style="margin:0; color:#e2e8f0; line-height:1.6;">
+                    {{ meeting.rawTranscript }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MeetMind.Api/MeetMind.Api.csproj" />
+    <Project Path="src/MeetMind.Application/MeetMind.Application.csproj" />
+    <Project Path="src/MeetMind.Domain/MeetMind.Domain.csproj" />
+    <Project Path="src/MeetMind.Infrastructure/MeetMind.Infrastructure.csproj" />
+  </Folder>
+</Solution>

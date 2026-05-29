@@ -1,0 +1,38 @@
+<div class="scene-3d">
+    <div class="shape cube" style="top: 140px; left: auto; right: 90px;">
+        <div class="cube-face front"></div>
+        <div class="cube-face back"></div>
+        <div class="cube-face right"></div>
+        <div class="cube-face left"></div>
+        <div class="cube-face top"></div>
+        <div class="cube-face bottom"></div>
+    </div>
+
+    <div class="shape sphere" style="top: auto; bottom: 120px; left: 70px; right: auto;"></div>
+    <div class="shape ring" style="left: auto; right: 140px; bottom: 90px;"></div>
+</div>
+<div class="page-container">
+    <div class="glass-card" style="padding: 28px;">
+        <div class="page-title">Create Meeting</div>
+        <div class="page-subtitle">Paste a transcript and save it for parsing and analysis.</div>
+
+        <div class="stack-24">
+            <div>
+                <label class="label">Meeting Title</label>
+                <input [(ngModel)]="title" type="text" class="input-control" placeholder="Sprint Planning Meeting" />
+            </div>
+
+            <div>
+                <label class="label">Transcript</label>
+                <textarea [(ngModel)]="rawTranscript" rows="12" class="textarea-control"
+                    placeholder="John: We need to finish the API by Friday..."></textarea>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button class="primary-btn" (click)="submit()">Save Meeting</button>
+                <a routerLink="/meetings" class="secondary-link" style="display:flex; align-items:center;">Back to
+                    Meetings</a>
+            </div>
+        </div>
+    </div>
+</div>
