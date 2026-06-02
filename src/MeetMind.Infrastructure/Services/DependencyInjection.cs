@@ -15,6 +15,7 @@ public static class DependencyInjection
             options.UseSqlite(configuration.GetConnectionString("DefaultConnection")));
 
         services.AddScoped<IMeetingService, MeetingService>();
+        services.AddHttpClient<IAiAnalysisService, GeminiAnalysisService>();
 
         return services;
     }

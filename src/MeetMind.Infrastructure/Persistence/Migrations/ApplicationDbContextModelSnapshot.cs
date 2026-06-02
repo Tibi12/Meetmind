@@ -17,6 +17,57 @@ namespace MeetMind.Infrastructure.Persistence.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.5");
 
+            modelBuilder.Entity("MeetMind.Domain.Entities.ActionItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("DueText")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MeetingId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("OwnerName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RawMatchedText")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TaskDescription")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MeetingId");
+
+                    b.ToTable("ActionItem");
+                });
+
+            modelBuilder.Entity("MeetMind.Domain.Entities.DecisionItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("DecisionText")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MeetingId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MeetingId");
+
+                    b.ToTable("DecisionItem");
+                });
+
             modelBuilder.Entity("MeetMind.Domain.Entities.Meeting", b =>
                 {
                     b.Property<int>("Id")
@@ -37,6 +88,27 @@ namespace MeetMind.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Meetings");
+                });
+
+            modelBuilder.Entity("MeetMind.Domain.Entities.MeetingSummary", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MeetingId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("SummaryText")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MeetingId")
+                        .IsUnique();
+
+                    b.ToTable("MeetingSummary");
                 });
 
             modelBuilder.Entity("MeetMind.Domain.Entities.TranscriptEntry", b =>
@@ -66,6 +138,39 @@ namespace MeetMind.Infrastructure.Persistence.Migrations
                     b.ToTable("TranscriptEntries");
                 });
 
+            modelBuilder.Entity("MeetMind.Domain.Entities.ActionItem", b =>
+                {
+                    b.HasOne("MeetMind.Domain.Entities.Meeting", "Meeting")
+                        .WithMany("ActionItems")
+                        .HasForeignKey("MeetingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Meeting");
+                });
+
+            modelBuilder.Entity("MeetMind.Domain.Entities.DecisionItem", b =>
+                {
+                    b.HasOne("MeetMind.Domain.Entities.Meeting", "Meeting")
+                        .WithMany("Decisions")
+                        .HasForeignKey("MeetingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Meeting");
+                });
+
+            modelBuilder.Entity("MeetMind.Domain.Entities.MeetingSummary", b =>
+                {
+                    b.HasOne("MeetMind.Domain.Entities.Meeting", "Meeting")
+                        .WithOne("Summary")
+                        .HasForeignKey("MeetMind.Domain.Entities.MeetingSummary", "MeetingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Meeting");
+                });
+
             modelBuilder.Entity("MeetMind.Domain.Entities.TranscriptEntry", b =>
                 {
                     b.HasOne("MeetMind.Domain.Entities.Meeting", "Meeting")
@@ -79,6 +184,12 @@ namespace MeetMind.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("MeetMind.Domain.Entities.Meeting", b =>
                 {
+                    b.Navigation("ActionItems");
+
+                    b.Navigation("Decisions");
+
+                    b.Navigation("Summary");
+
                     b.Navigation("TranscriptEntries");
                 });
 #pragma warning restore 612, 618

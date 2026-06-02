@@ -10,13 +10,16 @@ namespace MeetMind.Infrastructure.Services;
 public class MeetingService : IMeetingService
 {
     private readonly ApplicationDbContext _dbContext;
+    private readonly IAiAnalysisService _aiAnalysisService;
 
-    public MeetingService(ApplicationDbContext dbContext)
+
+    public MeetingService(ApplicationDbContext dbContext,  IAiAnalysisService aiAnalysisService)
     {
         _dbContext = dbContext;
+        _aiAnalysisService = aiAnalysisService;
     }
 
-    public async Task<MeetingDto> CreateAsync(CreateMeetingRequestDto request)
+        public async Task<MeetingDto> CreateAsync(CreateMeetingRequestDto request)
     {
         var meeting = new Meeting
         {
@@ -32,26 +35,36 @@ public class MeetingService : IMeetingService
             meeting.TranscriptEntries.Add(entry);
         }
 
+        var aiAnalysis = await _aiAnalysisService.AnalyzeMeetingAsync(request.RawTranscript);
+
+        foreach (var item in aiAnalysis.ActionItems)
+        {
+            meeting.ActionItems.Add(new ActionItem
+            {
+                OwnerName = item.Owner,
+                TaskDescription = item.Task,
+                DueText = item.Deadline,
+                RawMatchedText = item.Task
+            });
+        }
+
+        foreach (var decision in aiAnalysis.Decisions)
+        {
+            meeting.Decisions.Add(new DecisionItem
+            {
+                DecisionText = decision
+            });
+        }
+
+        meeting.Summary = new MeetingSummary
+        {
+            SummaryText = aiAnalysis.Summary
+        };
+
         _dbContext.Meetings.Add(meeting);
         await _dbContext.SaveChangesAsync();
 
-        return new MeetingDto
-        {
-            Id = meeting.Id,
-            Title = meeting.Title,
-            RawTranscript = meeting.RawTranscript,
-            CreatedAtUtc = meeting.CreatedAtUtc,
-            TranscriptEntries = meeting.TranscriptEntries
-                .OrderBy(x => x.SequenceNumber)
-                .Select(x => new TranscriptEntryDto
-                {
-                    Id = x.Id,
-                    SpeakerName = x.SpeakerName,
-                    Content = x.Content,
-                    SequenceNumber = x.SequenceNumber
-                })
-                .ToList()
-        };
+        return MapToDto(meeting);
     }
 
     public async Task<List<MeetingDto>> GetAllAsync()
@@ -112,39 +125,97 @@ public class MeetingService : IMeetingService
         if (string.IsNullOrWhiteSpace(rawTranscript))
             return result;
 
-        var lines = rawTranscript
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries)
-            .Select(x => x.Trim())
-            .Where(x => !string.IsNullOrWhiteSpace(x))
-            .ToList();
+        var text = rawTranscript
+            .Replace("\r\n", "\n")
+            .Replace("\r", "\n")
+            .Trim();
 
-        var regex = new Regex(@"^(?<speaker>[^:]+):\s*(?<content>.+)$");
+        var speakerRegex = new Regex(
+            @"(?<speaker>[A-Z][a-zA-Z0-9\s]{0,40}):\s*(?<content>.*?)(?=(?:\s+[A-Z][a-zA-Z0-9\s]{0,40}:)|$)",
+            RegexOptions.Singleline
+        );
 
-        for (int i = 0; i < lines.Count; i++)
+        var matches = speakerRegex.Matches(text);
+
+        if (matches.Count > 0)
         {
-            var line = lines[i];
-            var match = regex.Match(line);
+            int sequence = 1;
 
-            if (match.Success)
+            foreach (Match match in matches)
             {
-                result.Add(new TranscriptEntry
+                var speaker = match.Groups["speaker"].Value.Trim();
+                var content = match.Groups["content"].Value.Trim();
+
+                if (!string.IsNullOrWhiteSpace(content))
                 {
-                    SpeakerName = match.Groups["speaker"].Value.Trim(),
-                    Content = match.Groups["content"].Value.Trim(),
-                    SequenceNumber = i + 1
-                });
+                    result.Add(new TranscriptEntry
+                    {
+                        SpeakerName = speaker,
+                        Content = content,
+                        SequenceNumber = sequence++
+                    });
+                }
             }
-            else
+
+            return result;
+        }
+
+        // fallback if no speaker format exists
+        var sentences = Regex.Split(text, @"(?<=[.!?])\s+");
+
+        for (int i = 0; i < sentences.Length; i++)
+        {
+            if (!string.IsNullOrWhiteSpace(sentences[i]))
             {
                 result.Add(new TranscriptEntry
                 {
                     SpeakerName = "Unknown",
-                    Content = line,
+                    Content = sentences[i].Trim(),
                     SequenceNumber = i + 1
                 });
             }
         }
 
         return result;
+    }
+    private static MeetingDto MapToDto(Meeting meeting)
+    {
+    return new MeetingDto
+    {
+        Id = meeting.Id,
+        Title = meeting.Title,
+        RawTranscript = meeting.RawTranscript,
+        CreatedAtUtc = meeting.CreatedAtUtc,
+        SummaryText = meeting.Summary?.SummaryText ?? "",
+
+        TranscriptEntries = meeting.TranscriptEntries
+            .OrderBy(x => x.SequenceNumber)
+            .Select(x => new TranscriptEntryDto
+            {
+                Id = x.Id,
+                SpeakerName = x.SpeakerName,
+                Content = x.Content,
+                SequenceNumber = x.SequenceNumber
+            })
+            .ToList(),
+
+        ActionItems = meeting.ActionItems
+            .Select(x => new ActionItemDto
+            {
+                Id = x.Id,
+                OwnerName = x.OwnerName,
+                TaskDescription = x.TaskDescription,
+                DueText = x.DueText
+            })
+            .ToList(),
+
+        Decisions = meeting.Decisions
+            .Select(x => new DecisionItemDto
+            {
+                Id = x.Id,
+                DecisionText = x.DecisionText
+            })
+            .ToList()
+    };
     }
 }

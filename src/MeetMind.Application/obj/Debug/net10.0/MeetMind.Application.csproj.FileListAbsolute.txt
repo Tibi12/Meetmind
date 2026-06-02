@@ -13,3 +13,4 @@
 /Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/refint/MeetMind.Application.dll
 /Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/MeetMind.Application.pdb
 /Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/ref/MeetMind.Application.dll
+/Users/gracemariya/MeetMind/src/MeetMind.Application/obj/Debug/net10.0/MeetMind.Application.sourcelink.json
